@@ -37,6 +37,9 @@
 // input:valid	Валидные поля
 // input:invalid	Невалидные поля
 //Отрицание через :not() By.CssSelector("input:not(:disabled)");
+// [attr]	Атрибут существует
+// [attr1][attr2]	Логическое AND
+// [attr1],[attr2]	Логическое OR
 //Группировка условий через :is() By.CssSelector("input:is([type='text'], [type='email'])");
 
 using OpenQA.Selenium;
