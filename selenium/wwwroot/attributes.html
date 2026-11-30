@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Selenium — состояния элементов</title>
+<style>
+body { font: 16px system-ui, sans-serif; max-width: 760px; margin: 40px auto; padding: 0 20px; background: #f4f6f9; color: #243047; }
+section { background: white; border: 1px solid #dce2ea; border-radius: 12px; padding: 22px; margin: 18px 0; }
+h2 { margin-top: 0; } button, select, input { font: inherit; padding: 7px; } button { cursor: pointer; } button:disabled { cursor: not-allowed; } label { display: block; margin: 12px 0; } .target { background: #e8f2ff; padding: 12px; margin: 12px 0; border-radius: 6px; } .controls { display: flex; gap: 10px; flex-wrap: wrap; }
+</style>
+</head>
+<body>
+<h1>Selenium: состояния элементов</h1>
+<p>Проверяйте начальные состояния и их изменения после взаимодействия.</p>
+<section>
+<h2>1. Displayed</h2>
+<div id="visible-element" class="target">Видимый элемент</div>
+<div id="hidden-element" style="display:none">Скрытый элемент (display: none)</div>
+<div id="invisible-element" style="visibility:hidden">Скрытый элемент (visibility: hidden)</div>
+<button id="toggle-visibility">Показать / скрыть</button>
+<div id="dynamic-visible" class="target">Элемент с изменяемой видимостью</div>
+</section>
+<section>
+<h2>2. Enabled</h2>
+<div class="controls"><button id="enabled-button">Активная кнопка</button><button id="disabled-button" disabled>Неактивная кнопка</button></div>
+<label>Недоступное поле: <input id="disabled-input" disabled></label>
+<label>Только чтение: <input id="readonly-input" readonly value="Текст"></label>
+<div class="controls"><button id="toggle-enabled">Включить / выключить</button><button id="dynamic-enabled" disabled>Управляемая кнопка</button></div>
+</section>
+<section>
+<h2>3. Selected</h2>
+<label><input type="checkbox" id="checked-checkbox" checked> Выбранный checkbox</label>
+<label><input type="checkbox" id="unchecked-checkbox"> Невыбранный checkbox</label>
+<label><input type="radio" name="choice" id="radio-first" checked> Первый вариант</label>
+<label><input type="radio" name="choice" id="radio-second"> Второй вариант</label>
+<label>Список: <select id="fruit-select"><option id="option-apple" value="apple" selected>Яблоко</option><option id="option-banana" value="banana">Банан</option></select></label>
+</section>
+<button id="reset" onclick="location.reload()">Сбросить состояния</button>
+<script>
+document.getElementById('toggle-visibility').onclick = () => { const el = document.getElementById('dynamic-visible'); el.hidden = !el.hidden; };
+document.getElementById('toggle-enabled').onclick = () => { const el = document.getElementById('dynamic-enabled'); el.disabled = !el.disabled; };
+</script>
+</body>
+</html>

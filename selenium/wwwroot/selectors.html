@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Selenium — тренировочная страница</title>
+<style>
+body{font-family:Arial,sans-serif;background:#f3f6fa;color:#172235;margin:0;padding:35px 18px}.wrap{max-width:760px;margin:auto}h1{margin-bottom:5px}.sub{color:#64748b;margin-bottom:26px}.panel{background:white;border:1px solid #e1e6ee;border-radius:12px;padding:24px;margin-bottom:18px;box-shadow:0 2px 8px #17223509}h2{font-size:19px;margin:0 0 18px}label{display:block;margin:12px 0 6px;font-weight:600}input[type=text],textarea,select{width:100%;box-sizing:border-box;border:1px solid #bdc8d6;border-radius:7px;padding:11px;font:inherit}textarea{height:90px}button{background:#2563eb;border:0;color:white;border-radius:7px;padding:11px 18px;font-weight:600;cursor:pointer;margin-top:12px}button:hover{background:#1d4ed8}.result{background:#eff6ff;border-radius:7px;padding:12px;margin-top:15px;min-height:20px}.row{display:flex;gap:12px;align-items:center}.row input{flex:1}a{color:#2563eb}small{color:#64748b}.check{display:flex;gap:9px;align-items:center;font-weight:normal}
+</style>
+</head>
+<body><main class="wrap">
+<h1>Selenium Playground</h1><p class="sub">Локальная страница для практики автоматизации на C#</p>
+<section class="panel"><h2>1. Поиск</h2><label for="search">Поисковый запрос</label><div class="row"><input type="text" id="search" name="query" placeholder="Введите запрос" aria-label="Поиск"><button id="search-button" type="button">Найти</button></div><div id="search-result" class="result" role="status">Результат появится здесь</div></section>
+<section class="panel"><h2>2. Форма</h2><label for="username">Имя</label><input type="text" id="username" placeholder="Ваше имя"><label for="message">Сообщение</label><textarea id="message" placeholder="Введите сообщение"></textarea><label for="city">Город</label><select id="city"><option value="">Выберите город</option><option value="surgut">Сургут</option><option value="moscow">Москва</option><option value="kazan">Казань</option></select><label class="check"><input type="checkbox" id="agree"> Согласен с условиями</label><button id="submit-button" type="button">Отправить</button><div id="form-result" class="result" role="status">Форма ещё не отправлена</div></section>
+<section class="panel"><h2>3. Ссылки и атрибуты</h2><p><a id="docs-link" href="#help">Документация Selenium</a></p><p><a href="#help">Перейти к справке</a></p><div class="EntityHeader-Title EntityHeader-Title_oneLine" title="Сургут">Сургут</div><p><small>Попробуй найти элемент по атрибуту title="Сургут".</small></p></section>
+<section class="panel" id="help"><h2>4. Справка</h2><p>Ты дошёл до раздела справки!</p></section>
+</main><script>
+const search=document.getElementById('search');function runSearch(){const result=document.getElementById('search-result');const query=search.value.trim();result.textContent='';result.textContent=query?'Вы искали: '+query:'Введите поисковый запрос';search.value='';}document.getElementById('search-button').addEventListener('click',runSearch);search.addEventListener('keydown',e=>{if(e.key==='Enter')runSearch()});document.getElementById('submit-button').addEventListener('click',()=>{const name=document.getElementById('username').value.trim();const city=document.getElementById('city');const agree=document.getElementById('agree').checked;document.getElementById('form-result').textContent=!name?'Укажите имя':!agree?'Подтвердите согласие':'Отправлено: '+name+', город: '+(city.selectedOptions[0].textContent)+', сообщение: '+document.getElementById('message').value;});
+</script></body></html>

@@ -56,7 +56,7 @@ namespace FirstTest
         public async Task Test1Async()
         {
             using IWebDriver wd = new ChromeDriver();
-            await wd.Navigate().GoToUrlAsync("C:\\Users\\senior\\Desktop\\QA\\index.html");
+            await wd.Navigate().GoToUrlAsync("E:\\repos\\selenium\\wwwroot\\selectors.html");
 
             var wait = new WebDriverWait(wd, TimeSpan.FromSeconds(10));
 

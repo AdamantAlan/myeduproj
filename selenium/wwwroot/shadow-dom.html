@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Shadow DOM Practice</title>
+</head>
+<body>
+
+    <h1>Shadow DOM Practice</h1>
+
+    <button id="regular-button">Обычная кнопка</button>
+
+    <div id="shadow-host"></div>
+
+    <script>
+        const host = document.getElementById("shadow-host");
+
+        const shadow = host.attachShadow({
+            mode: "open"
+        });
+
+        shadow.innerHTML = `
+            <style>
+                button {
+                    background: green;
+                    color: white;
+                    padding: 10px;
+                }
+            </style>
+
+            <input id="username" placeholder="Введите имя">
+
+            <button id="shadow-button">Отправить</button>
+
+            <p id="result"></p>
+        `;
+
+        shadow.getElementById("shadow-button")
+            .addEventListener("click", () => {
+                const name = shadow.getElementById("username").value;
+
+                shadow.getElementById("result").textContent =
+                    "Привет, " + name;
+            });
+    </script>
+
+</body>
+</html>
