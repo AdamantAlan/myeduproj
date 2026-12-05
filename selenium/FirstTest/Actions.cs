@@ -47,7 +47,6 @@ public class ActionEdu
     public async Task Action()
     {
         var actions = new ActionEdu(_webDriver);
-
     }
 
         [Fact]
@@ -141,7 +140,7 @@ public class ActionEdu
         var actionBuilded = new Actions(_webDriver)
         .Click(element)
         .Build();
-        
+
         actionBuilded.Perform(); // Выполнит клик
         actionBuilded.Perform(); // Повторно выполнит клик
     }
